@@ -1,0 +1,62 @@
+[gd_scene load_steps=10 format=3 uid="uid://csrfdmhwj57gx"]
+
+[ext_resource type="Script" uid="uid://lt4ep7dglgyp" path="res://soul.gd" id="1_nq8dp"]
+[ext_resource type="Texture2D" uid="uid://bm7uhogao0eja" path="res://soul1.png" id="2_nmvwf"]
+[ext_resource type="Texture2D" uid="uid://bng0ax1sxpq75" path="res://soul2.png" id="3_ln5o6"]
+[ext_resource type="Texture2D" uid="uid://cr7j6sn7rb2wo" path="res://soul3.png" id="4_55pqc"]
+[ext_resource type="Texture2D" uid="uid://i4twhfm0w8eh" path="res://soul4.png" id="5_3xvnr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bx6qs"]
+radius = 24.0
+height = 96.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4cuf4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_nmvwf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ln5o6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_55pqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3xvnr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_uu6xs"]
+offsets = PackedFloat32Array(0, 0.986755, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.0463576, 0.0463576, 0.0463576, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ln5o6"]
+gradient = SubResource("Gradient_uu6xs")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Area2D" type="Area2D"]
+scale = Vector2(0.4, 0.4)
+script = ExtResource("1_nq8dp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_bx6qs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_4cuf4")
+autoplay = "default"
+frame_progress = 0.938213
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(4.62055e-06, 0.952268, 0.95239, 0.376471)
+texture = SubResource("GradientTexture2D_ln5o6")
+texture_scale = 4.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

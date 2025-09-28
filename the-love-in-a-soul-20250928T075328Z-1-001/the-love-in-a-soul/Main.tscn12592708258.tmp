@@ -1,0 +1,95 @@
+[gd_scene load_steps=14 format=3 uid="uid://bkan7wn0l0iiv"]
+
+[ext_resource type="Texture2D" uid="uid://cl72k5p7iksmn" path="res://icon.svg" id="1_glv2v"]
+[ext_resource type="Script" uid="uid://co3duqmheuxtg" path="res://player.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://ccu10hrbrxd6u" path="res://health_bar.tscn" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://cyk466f8g6wqd" path="res://lantern_light.gd" id="4_fos0i"]
+[ext_resource type="PackedScene" uid="uid://dhkctx5fmhca" path="res://node_2d.tscn" id="6_3dxm6"]
+[ext_resource type="Script" uid="uid://bkfyy70mepsmc" path="res://enemy2.gd" id="7_lgr22"]
+[ext_resource type="Texture2D" uid="uid://cscqrrvhuaytf" path="res://Cultist.png" id="7_trn2v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(122, 123)
+
+[sub_resource type="Gradient" id="Gradient_uu6xs"]
+offsets = PackedFloat32Array(0, 0.986755, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.0463576, 0.0463576, 0.0463576, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r0du0"]
+gradient = SubResource("Gradient_uu6xs")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_03owx"]
+radius = 120.0
+height = 550.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wkp8b"]
+radius = 168.0
+height = 550.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0du0"]
+size = Vector2(565, 102)
+
+[node name="Node" type="Node"]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(544, 336)
+script = ExtResource("1_uu6xs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("1_glv2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
+texture = SubResource("GradientTexture2D_r0du0")
+texture_scale = 4.0
+script = ExtResource("4_fos0i")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(0.7, 0.7)
+position_smoothing_enabled = true
+
+[node name="Enemy" type="CharacterBody2D" parent="."]
+position = Vector2(-64, 304)
+scale = Vector2(0.4, 0.4)
+script = ExtResource("7_lgr22")
+
+[node name="Sprite2D" type="Sprite2D" parent="Enemy"]
+position = Vector2(-128, 0)
+texture = ExtResource("7_trn2v")
+flip_h = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Enemy"]
+position = Vector2(-88, 16)
+shape = SubResource("CapsuleShape2D_03owx")
+
+[node name="AttackArea" type="Area2D" parent="Enemy"]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Enemy/AttackArea"]
+position = Vector2(-88, 13)
+shape = SubResource("CapsuleShape2D_wkp8b")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(528, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2, 128)
+shape = SubResource("RectangleShape2D_r0du0")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Health Bar" parent="UI" instance=ExtResource("4_cm0pq")]
+
+[node name="Node2D" parent="." instance=ExtResource("6_3dxm6")]
+
+[connection signal="body_entered" from="Enemy/AttackArea" to="Player" method="_on_attack_area_body_entered"]

@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://ccu10hrbrxd6u"]
+
+[ext_resource type="Script" uid="uid://cg4or36pf7430" path="res://health_bar.gd" id="1_m7ell"]
+[ext_resource type="Texture2D" uid="uid://rt3plgw4ipfs" path="res://healthbarv2.png" id="2_kdjhy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdjhy"]
+bg_color = Color(0.255659, 0.255659, 0.255659, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_srckl"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1r8bn"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dxn08"]
+bg_color = Color(0.69246, 1.841e-06, 7.70092e-07, 1)
+
+[node name="Health Bar" type="Control" node_paths=PackedStringArray("top_layer_bar", "bottom_layer_bar")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_m7ell")
+top_layer_bar = NodePath("TopLayer")
+bottom_layer_bar = NodePath("BottomLayer")
+max_value = 100.0
+
+[node name="BottomLayer" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 27.0
+offset_right = 384.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxFlat_kdjhy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_srckl")
+value = 50.0
+show_percentage = false
+
+[node name="TopLayer" type="ProgressBar" parent="."]
+layout_mode = 0
+offset_left = 56.0
+offset_top = 27.0
+offset_right = 384.0
+offset_bottom = 77.0
+theme_override_styles/background = SubResource("StyleBoxFlat_1r8bn")
+theme_override_styles/fill = SubResource("StyleBoxFlat_dxn08")
+value = 50.0
+show_percentage = false
+
+[node name="Healthbarv2" type="Sprite2D" parent="."]
+position = Vector2(200, 56)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_kdjhy")

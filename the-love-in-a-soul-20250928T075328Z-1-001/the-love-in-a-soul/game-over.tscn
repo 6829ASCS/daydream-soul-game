@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dho7ghxw6wai4"]
+
+[ext_resource type="Texture2D" uid="uid://bgfpvwetpqyut" path="res://gameover_screen.png" id="1_iwvu1"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="GameoverScreen" type="Sprite2D" parent="."]
+position = Vector2(572, 328)
+scale = Vector2(0.22485, 0.18)
+texture = ExtResource("1_iwvu1")

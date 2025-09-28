@@ -1,0 +1,61 @@
+[gd_scene load_steps=10 format=3 uid="uid://bkan7wn0l0iiv"]
+
+[ext_resource type="Texture2D" uid="uid://cl72k5p7iksmn" path="res://icon.svg" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://bjmnahxnfvwry" path="res://1000_F_962355507_liutWdJ0hDIkZfskyY6aX5dLsou7dU45.jpg" id="1_r0du0"]
+[ext_resource type="Script" uid="uid://co3duqmheuxtg" path="res://player.gd" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://ccu10hrbrxd6u" path="res://health_bar.tscn" id="4_cm0pq"]
+[ext_resource type="Script" uid="uid://cyk466f8g6wqd" path="res://lantern_light.gd" id="4_fos0i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uu6xs"]
+size = Vector2(122, 123)
+
+[sub_resource type="Gradient" id="Gradient_uu6xs"]
+offsets = PackedFloat32Array(0, 0.986755, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.0463576, 0.0463576, 0.0463576, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_r0du0"]
+gradient = SubResource("Gradient_uu6xs")
+width = 100
+height = 100
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r0du0"]
+size = Vector2(565, 102)
+
+[node name="Node" type="Node"]
+
+[node name="1000F962355507LiutWdJ0hDIkZfskyY6aX5dLsou7dU45" type="Sprite2D" parent="."]
+position = Vector2(528, 328)
+texture = ExtResource("1_r0du0")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(544, 336)
+script = ExtResource("1_uu6xs")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("1_glv2v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_uu6xs")
+
+[node name="PointLight2D" type="PointLight2D" parent="Player"]
+texture = SubResource("GradientTexture2D_r0du0")
+texture_scale = 4.0
+script = ExtResource("4_fos0i")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(528, 360)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2, 128)
+shape = SubResource("RectangleShape2D_r0du0")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0, 0, 1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Health Bar" parent="UI" instance=ExtResource("4_cm0pq")]
